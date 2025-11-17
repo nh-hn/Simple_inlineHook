@@ -30,6 +30,8 @@ u_long GetSoBase(char* soName){
             return base;
         }
     }
+    fclose(fp);
+    return 0;
 }
 
 
@@ -84,4 +86,5 @@ void __attribute__((constructor))  Hookinit(){
     *(u_long*)fnaddr = *(u_long*)&_trampoline_;
     *(u_long*)(fnaddr + 8) = mem_shellcode_start;
     LOGD("全部完成替换，请点击测试调用hook");
+
 }
